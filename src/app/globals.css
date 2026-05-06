@@ -1,26 +1,73 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --amber: #D4A853;
+  --amber-light: #E8C97A;
+  --amber-dark: #A8832E;
+  --water: #7EC8E3;
+  --water-light: #A8DDF0;
+  --bg: #0D0D0D;
+  --surface: #1A1A1A;
+  --surface-card: #222222;
+  --text-primary: #F5F5F5;
+  --text-secondary: #888888;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-amber: var(--amber);
+  --color-amber-light: var(--amber-light);
+  --color-amber-dark: var(--amber-dark);
+  --color-water: var(--water);
+  --color-water-light: var(--water-light);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-card: var(--surface-card);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --font-sans: var(--font-noto), sans-serif;
+  --font-display: var(--font-cormorant), serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+@keyframes pulse-amber {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 168, 83, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(212, 168, 83, 0); }
+}
+
+@keyframes pulse-water {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(126, 200, 227, 0.4); }
+  50% { box-shadow: 0 0 0 12px rgba(126, 200, 227, 0); }
+}
+
+@keyframes pulse-red {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+}
+
+.snap-marker-alcohol {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--amber);
+  animation: pulse-amber 2s ease-in-out infinite;
+}
+
+.snap-marker-water {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--water);
+  animation: pulse-water 2s ease-in-out infinite;
 }
